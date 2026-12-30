@@ -1,0 +1,87 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:02.250
+ScopeDiff is a Chainguard Check
+
+00:00:02.250 --> 00:00:04.150
+for teams that run GitHub Actions.
+
+00:00:04.920 --> 00:00:07.080
+A single workflow permission change
+
+00:00:07.080 --> 00:00:08.950
+can widen the token for several jobs.
+
+00:00:09.690 --> 00:00:12.220
+ScopeDiff compares the base
+and proposed merge
+
+00:00:12.220 --> 00:00:15.120
+and shows exactly which jobs
+gain write access.
+
+00:00:16.970 --> 00:00:18.380
+In the first push,
+
+00:00:18.440 --> 00:00:20.490
+a harmless docs preview update
+
+00:00:20.490 --> 00:00:22.720
+also changes contents from read to write.
+
+00:00:23.480 --> 00:00:26.340
+The lint and preview jobs
+both inherit the change.
+
+00:00:27.090 --> 00:00:30.390
+ScopeDiff fails and points to
+the workflow permissions line.
+
+00:00:32.200 --> 00:00:33.650
+On the same branch,
+
+00:00:33.760 --> 00:00:36.130
+the second push restores contents: read,
+
+00:00:36.310 --> 00:00:38.530
+while keeping the versioned preview update.
+
+00:00:39.260 --> 00:00:42.540
+The check passes because
+neither job gained write access.
+
+00:00:44.420 --> 00:00:47.760
+We copied the same Check
+into an independent repository.
+
+00:00:48.490 --> 00:00:50.780
+It caught a package write grant
+on the images job
+
+00:00:50.780 --> 00:00:53.400
+and pointed to
+that job's own permissions.
+
+00:00:54.120 --> 00:00:57.990
+The behavior is the same
+without repository-specific configuration.
+
+00:00:59.880 --> 00:01:01.440
+To install ScopeDiff,
+
+00:01:01.720 --> 00:01:04.130
+copy both files to the paths shown here.
+
+00:01:04.920 --> 00:01:08.360
+Validate the configuration
+with the Chainguard command line tool,
+
+00:01:08.740 --> 00:01:10.290
+then open a pull request.
+
+00:01:11.040 --> 00:01:14.800
+The Check uses local Git history
+and runs without network access.
+
+00:01:15.560 --> 00:01:17.850
+This walkthrough uses real local commits.

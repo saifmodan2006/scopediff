@@ -42,7 +42,7 @@ ScopeDiff reads the allowlist from the base commit, so a PR cannot approve its o
 
 ## Reproduce the demo
 
-[Watch the narrated walkthrough](demo/scopediff-walkthrough.mp4) or replay the underlying commits locally:
+[Watch the narrated walkthrough](demo/scopediff-walkthrough.mp4) with [English captions](demo/scopediff-walkthrough.en.vtt), or replay the underlying commits locally:
 
 ```sh
 python -m pip install -r requirements-dev.txt
