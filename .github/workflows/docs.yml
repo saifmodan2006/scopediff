@@ -1,0 +1,13 @@
+name: Docs preview
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Check documentation links"
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Render documentation preview"

@@ -1,0 +1,9 @@
+version: 1
+environment:
+  packages:
+    - git
+    - python-3.13
+    - py3.13-pyyaml
+checks:
+  scopediff:
+    cmd: python3.13 .chainguard/scopediff/check.py
