@@ -14,7 +14,7 @@ from yaml.nodes import MappingNode, ScalarNode
 
 WORKFLOW = re.compile(r"\.github/workflows/[^/]+\.ya?ml\Z")
 SCOPE = re.compile(r"[a-z][a-z0-9-]*\Z")
-POLICY = ".chainguard/scopediff/allow.json"
+POLICY = "scopediff/allow.json"
 IMPLICIT = None
 ALL_WRITES = frozenset({"*"})
 

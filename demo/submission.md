@@ -10,7 +10,7 @@ ScopeDiff catches GitHub Actions token write-access increases on a pull request.
 
 The example is seeded. An update to a docs preview accidentally changes the workflow's token from `contents: read` to `contents: write`. Two jobs inherit the change. ScopeDiff reports both at the workflow permission block. The follow-up commit restores read-only access and keeps the preview update, so the same pull request passes with the Check itself intact.
 
-Local replay verified exit codes **1 → 0** in the demo repository. A second repository copied in the Check and got the expected failure for a job-only package write grant.
+Local replay verified exit codes **1 → 0** in the demo repository. A second repository copied in the Check and got the expected failure for a job-only package write grant. The signed Linux `chainctl` release validated the YAML, and the suite passed in a Wolfi container with network access disabled.
 
 ## Links for the event form
 
@@ -20,4 +20,4 @@ Local replay verified exit codes **1 → 0** in the demo repository. A second re
 
 ## Draft feedback for Chainguard
 
-The documented base SHA and local Git history make this a good fit for a Check with no network access. The annotation format lets the Check point directly to the YAML that grants access. The Windows quick start depends on an install path permitted by the machine's application-control policy. On this machine the documented CLI download was blocked, so native validation and hosted run feedback are pending.
+The documented base SHA and local Git history make this a good fit for a Check with no network access. The annotation format lets the Check point directly to the YAML that grants access. The offline validator caught an unexpected script inside the config directory, so we moved supporting code to a separate directory and validated again. Hosted run feedback is pending.

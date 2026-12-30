@@ -36,6 +36,8 @@ def run(root, *args, **kwargs):
 def prepare(root):
     shutil.copytree(SOURCE / ".chainguard", root / ".chainguard",
                     ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copytree(SOURCE / "scopediff", root / "scopediff",
+                    ignore=shutil.ignore_patterns("__pycache__"))
     (root / ".github/workflows").mkdir(parents=True)
     run(root, "git", "init", "-q", "-b", "main")
     run(root, "git", "config", "user.name", "ScopeDiff demo")

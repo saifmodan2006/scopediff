@@ -8,9 +8,9 @@ import tempfile
 import unittest
 
 
-CHECK = Path(__file__).resolve().parents[1] / ".chainguard" / "scopediff" / "check.py"
+CHECK = Path(__file__).resolve().parents[1] / "scopediff" / "check.py"
 WORKFLOW = ".github/workflows/docs.yml"
-ALLOW = ".chainguard/scopediff/allow.json"
+ALLOW = "scopediff/allow.json"
 BASE = """name: Docs validation
 on: workflow_dispatch
 permissions:

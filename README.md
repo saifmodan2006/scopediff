@@ -8,7 +8,7 @@ Changing a workflow-level permission can silently widen the token for every job 
 
 ## Install in your repo
 
-1. Copy this repo's `.chainguard` directory into your repository. If you already have `.chainguard/ci.yaml`, save ScopeDiff's YAML beside it as `.chainguard/scopediff.yaml` and copy the `scopediff/` subdirectory. If you use the `.chainguard/ci/` directory layout, copy the script to `.chainguard/scopediff/` and add the `scopediff` check to a file under `.chainguard/ci/` with an environment that provides the three listed packages.
+1. Copy `scopediff/` and `.chainguard/ci.yaml` to the same paths in your repository. If you already have `.chainguard/ci.yaml`, save ScopeDiff's YAML beside it as `.chainguard/scopediff.yaml`. If you use the `.chainguard/ci/` directory layout, add the `scopediff` check to a file under `.chainguard/ci/` with an environment that provides the three listed packages.
 2. Run `chainctl develop init` in your repo and grant the Chainguard GitHub App access. Run `chainctl checks validate .` to validate the configuration.
 3. Push the files and open a pull request. Open **Chainguard Checks (presubmit)** to find the `scopediff` result. To enforce it before merge, require that presubmit status on the default branch and protect changes to the Check and its policy with maintainer review.
 
@@ -28,7 +28,7 @@ A job-level permissions block replaces its workflow-level permissions. Existing 
 
 ### When a job genuinely needs write access
 
-Keep the grant at job level. To approve a deliberate grant, have a maintainer review and merge an exact allowlist entry at `.chainguard/scopediff/allow.json` before proposing the grant:
+Keep the grant at job level. To approve a deliberate grant, have a maintainer review and merge an exact allowlist entry at `scopediff/allow.json` before proposing the grant:
 
 ```json
 {
@@ -55,7 +55,7 @@ The replay uses disposable Git repositories. Its first commit deliberately chang
 For committed revisions in any local repository, run:
 
 ```sh
-python .chainguard/scopediff/check.py --base <base-sha> --head <head-sha>
+python scopediff/check.py --base <base-sha> --head <head-sha>
 ```
 
 Exit codes are `0` for pass, `1` for an unapproved permission change, and `2` when the comparison cannot be completed reliably.

@@ -6,4 +6,4 @@ environment:
     - py3.13-pyyaml
 checks:
   scopediff:
-    cmd: python3.13 .chainguard/scopediff/check.py
+    cmd: python3.13 scopediff/check.py
